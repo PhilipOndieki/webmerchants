@@ -5,10 +5,27 @@ import Link from 'next/link'
 import { usePathname } from 'next/navigation'
 import { navLinks } from '@/data/content'
 
+// Set to false in January to remove the Christmas hat.
+const SHOW_CHRISTMAS = true
+
+function SantaHat({ className }: { className: string }): React.JSX.Element {
+  return (
+    <svg viewBox="0 0 18 14" aria-hidden="true" className={`absolute -rotate-12 ${className}`}>
+      <path d="M2 11 Q4 2 14 2 L16 11 Z" fill="#B3261E" />
+      <rect x="1" y="10" width="16" height="3" rx="1.5" fill="#F0EDE8" />
+      <circle cx="15" cy="2.5" r="2" fill="#F0EDE8" />
+    </svg>
+  )
+}
+
 export default function Navbar(): React.JSX.Element {
   const [scrolled, setScrolled] = useState<boolean>(false)
   const [menuOpen, setMenuOpen] = useState<boolean>(false)
   const pathname = usePathname()
+
+  // Keeps the ProjectJs tab active on every lesson page.
+  const isActive = (href: string): boolean =>
+    href.startsWith('/learn') ? pathname.startsWith('/learn') : pathname === href
 
   useEffect((): (() => void) => {
     const handleScroll = (): void => {
@@ -53,10 +70,13 @@ export default function Navbar(): React.JSX.Element {
             <li key={link.href}>
               <Link
                 href={link.href}
-                className={`font-body text-[15px] tracking-[0.18em] transition-colors duration-200 ${
-                  pathname === link.href ? 'text-gold' : 'text-white hover:text-gold'
+                className={`relative font-body text-[15px] tracking-[0.18em] transition-colors duration-200 ${
+                  isActive(link.href) ? 'text-gold' : 'text-white hover:text-gold'
                 }`}
               >
+                {SHOW_CHRISTMAS && link.label === 'ProjectJs' && (
+                  <SantaHat className="w-5 h-4 -top-3 -left-3" />
+                )}
                 {link.label}
               </Link>
             </li>
@@ -93,10 +113,13 @@ export default function Navbar(): React.JSX.Element {
                 <Link
                   href={link.href}
                   onClick={closeMenu}
-                  className={`font-display text-5xl transition-colors duration-200 tracking-wide ${
-                    pathname === link.href ? 'text-gold' : 'text-wm-off hover:text-gold'
+                  className={`relative font-display text-5xl transition-colors duration-200 tracking-wide ${
+                    isActive(link.href) ? 'text-gold' : 'text-wm-off hover:text-gold'
                   }`}
                 >
+                  {SHOW_CHRISTMAS && link.label === 'ProjectJs' && (
+                    <SantaHat className="w-8 h-6 -top-4 -left-5" />
+                  )}
                   {link.label}
                 </Link>
               </li>
