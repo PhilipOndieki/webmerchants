@@ -3,12 +3,13 @@
 
 import type { LessonDay } from '@/types/learn'
 import { week1Day1 } from './week-1/day-1'
+import { week1Day2 } from './week-1/day-2'
 
 export const COURSE_SLUG = 'project-js'
 export const TOTAL_WEEKS = 12
 export const DAYS_PER_WEEK = 5
 
-export const lessons: LessonDay[] = [week1Day1]
+export const lessons: LessonDay[] = [week1Day1, week1Day2]
 
 export function getLesson(week: number, day: number): LessonDay | undefined {
   return lessons.find((l) => l.week === week && l.day === day)
