@@ -27,5 +27,6 @@ export default function sitemap(): MetadataRoute.Sitemap {
     })),
     { url: 'https://webmerchants.co.ke/learn/project-js/week-1/day-1', lastModified: new Date() },
     { url: 'https://webmerchants.co.ke/learn/project-js/week-1/day-2', lastModified: new Date() },
+    { url: 'https://webmerchants.co.ke/learn/project-js/week-1/day-2', lastModified: new Date() },
   ]
 }
