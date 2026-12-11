@@ -33,14 +33,6 @@ export default function ExerciseCard({ exercise }: { exercise: Exercise }): Reac
             </p>
           </details>
         ))}
-
-        <details className="group border border-gold/50 bg-wm-mid">
-          <div className="border-t border-wm-border px-4 pb-2">
-            {exercise.solution.map((block, i) => (
-              <BlockRenderer key={i} block={block} />
-            ))}
-          </div>
-        </details>
       </div>
     </article>
   )
