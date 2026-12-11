@@ -750,7 +750,7 @@ export const week1Day2: LessonDay = {
         type: 'callout',
         variant: 'rule',
         title: 'The method',
-        text: 'Read the problem twice. Plan on paper. Write the code. Run it. Compare your output with the checks. Open a hint only after you try. Open the solution last.',
+        text: 'Read the problem twice. Plan on paper. Write the code. Run it. Compare your output with the checks. Open a hint only after you try.',
       },
     ],
     exercises: [

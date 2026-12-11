@@ -36,7 +36,7 @@ export const week1Day1: LessonDay = {
       type: 'callout',
       variant: 'note',
       title: 'How Project JS works',
-      text: 'The goal is simple. By Week 12, you solve programming problems on your own, with confidence, and without AI help. So type every example yourself. Do not copy and paste. Try every exercise before you open a hint. Open the solution last.',
+      text: 'The goal is simple. By Week 12, you solve programming problems on your own, with confidence, and without AI help. So type every example yourself. Do not copy and paste. Try every exercise before you open a hint.',
     },
   ],
 
