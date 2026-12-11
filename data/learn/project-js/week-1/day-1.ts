@@ -737,24 +737,7 @@ export const week1Day1: LessonDay = {
           'For the delivery rule, join two comparisons with the && operator.',
           'For the bonus, ask: what is the remainder of cups divided by 4?',
         ],
-        solution: [
-          {
-            type: 'code',
-            language: 'javascript',
-            code: 'const pricePerCup = 4;\nlet cups = 3;\nlet total = pricePerCup * cups;\n\ncups = cups + 2;\ntotal = pricePerCup * cups;\n\nconst isMember = true;\nconst qualifiesForFreeDelivery = total >= 20 && isMember;\n\nconsole.log(total);\nconsole.log(qualifiesForFreeDelivery);\nconsole.log(typeof total);\nconsole.log(typeof qualifiesForFreeDelivery);\n\n// Bonus\nconsole.log(cups % 4);',
-            output: '20\ntrue\nnumber\nboolean\n1',
-          },
-          {
-            type: 'paragraph',
-            text: 'Walk through it. After the update, cups is 5 and total is 20. The first condition, 20 >= 20, is true. The second, isMember, is true. So AND gives true. For the bonus, 5 % 4 is 1. One cup is left over.',
-          },
-          {
-            type: 'callout',
-            variant: 'warning',
-            title: 'Common mistake',
-            text: 'If you forget to calculate total again, it stays 12. Then qualifiesForFreeDelivery is false. A variable keeps the value you gave it. It does not follow the other variables automatically.',
-          },
-        ],
+        solution: [],
       },
     ],
   },
