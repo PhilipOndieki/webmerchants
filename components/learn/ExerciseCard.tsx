@@ -35,9 +35,6 @@ export default function ExerciseCard({ exercise }: { exercise: Exercise }): Reac
         ))}
 
         <details className="group border border-gold/50 bg-wm-mid">
-          <summary className="cursor-pointer list-none px-4 py-3 font-body text-sm uppercase tracking-[0.2em] text-gold hover:text-gold-light">
-            Show solution (try first)
-          </summary>
           <div className="border-t border-wm-border px-4 pb-2">
             {exercise.solution.map((block, i) => (
               <BlockRenderer key={i} block={block} />
