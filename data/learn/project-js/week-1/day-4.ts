@@ -1177,5 +1177,5 @@ export const week1Day4: LessonDay = {
   ],
 
   prev: { week: 1, day: 3 },
-  next: null,
+  next: { week: 1, day: 5},
 }
