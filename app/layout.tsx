@@ -23,11 +23,11 @@ const didactGothic = Didact_Gothic({
 
 export const metadata: Metadata = {
   title: {
-    default: 'Webmerchants — Website Design Company Nairobi Kenya',
+    default: 'Webmerchants | Website Design Company Nairobi Kenya',
     template: '%s | Webmerchants Kenya',
   },
   description:
-    'Looking for a website designer near you in Nairobi? Webmerchants builds fast, affordable websites for Kenyan businesses. M-Pesa accepted. Serving all 47 counties. WhatsApp: +254 796 422 627.',
+    'Looking for a website designer near you in Nairobi? Webmerchants builds fast, affordable websites for Kenyan businesses. M-Pesa accepted. Serving all 47 counties. WhatsApp: +254 703 141 296.',
   keywords: [
     'website design company Nairobi',
     'website designer near me Nairobi',
