@@ -1141,7 +1141,7 @@ export const week1Day3: LessonDay = {
         type: 'callout',
         variant: 'tip',
         title: 'Send your code for review',
-        text: 'When your program works, send your code to us. Send it as a file by hitting the contact us button, or email it to webmerchants45@gmail.com. Write your name, "Week 1 Day 3", the output that you got and the part you are not sure about. Do not send a screenshot of your code. Send the code as text. You get feedback on what to improve.',
+        text: 'When your program works, send your code to us. Send it as a file by hitting the contact us button, or email it to info@webmerchants.co.ke. Write your name, "Week 1 Day 3", the output that you got and the part you are not sure about. Do not send a screenshot of your code. Send the code as text. You get feedback on what to improve.',
       },
     ],
     exercises: [
