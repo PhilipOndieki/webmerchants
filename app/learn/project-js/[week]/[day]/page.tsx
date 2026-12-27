@@ -7,8 +7,11 @@ import BlockRenderer from '@/components/learn/BlockRenderer'
 import ExerciseCard from '@/components/learn/ExerciseCard'
 import InlineText from '@/components/learn/InlineText'
 import LessonSidebar, { type SidebarItem } from '@/components/learn/LessonSidebar'
+import CourseNav from '@/components/learn/CourseNav'
+import LessonFooter from '@/components/learn/LessonFooter'
 import { lessons } from '@/data/learn/project-js'
-import type { DayLink, LessonDay } from '@/types/learn'
+import { buildRoadmap } from '@/data/learn/project-js/roadmap'
+import type { LessonDay } from '@/types/learn'
 
 export const dynamicParams = false
 
@@ -48,21 +51,11 @@ export function generateMetadata({ params }: { params: PageParams }): Metadata {
   }
 }
 
-function NavLink({ link, label }: { link: DayLink | null; label: string }): React.JSX.Element {
-  if (!link) return <span />
-  return (
-    <Link
-      href={lessonPath(link.week, link.day)}
-      className="border border-wm-border px-6 py-4 font-body text-xs uppercase tracking-[0.2em] text-gold transition-colors hover:border-gold"
-    >
-      {label}: Week {link.week} Day {link.day}
-    </Link>
-  )
-}
-
 export default function LessonPage({ params }: { params: PageParams }): React.JSX.Element {
   const lesson = findLesson(params)
   if (!lesson) notFound()
+
+  const roadmap = buildRoadmap()
 
   const sidebar: SidebarItem[] = [
     { id: 'overview', label: 'Overview' },
@@ -91,17 +84,31 @@ export default function LessonPage({ params }: { params: PageParams }): React.JS
         <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }} />
         <div className="mx-auto max-w-7xl px-6 lg:px-12">
           <nav aria-label="Breadcrumb" className="mb-8 font-body text-xs text-wm-grey">
-            <Link href="/learn" className="hover:text-gold">Learn</Link>
+            <Link href="/learn/project-js" className="hover:text-gold">Project JS</Link>
             <span className="mx-2">/</span>
-            <span>Project JS</span>
+            <span>Week {lesson.week}</span>
             <span className="mx-2">/</span>
             <span className="text-gold">Week {lesson.week} Day {lesson.day}</span>
           </nav>
 
           <div className="grid gap-12 lg:grid-cols-[240px_1fr]">
-            <LessonSidebar items={sidebar} />
+            <aside className="hidden lg:block">
+              <div className="sticky top-28 max-h-[calc(100vh-8rem)] space-y-10 overflow-y-auto pr-2">
+                <CourseNav weeks={roadmap} currentWeek={lesson.week} currentDay={lesson.day} />
+                <LessonSidebar items={sidebar} />
+              </div>
+            </aside>
 
-            <article className="max-w-3xl">
+            <article className="min-w-0 max-w-3xl">
+              <details className="mb-10 border border-wm-border lg:hidden">
+                <summary className="cursor-pointer px-5 py-4 font-body text-xs uppercase tracking-[0.2em] text-gold">
+                  All lessons · Week {lesson.week} Day {lesson.day}
+                </summary>
+                <div className="border-t border-wm-border px-5 py-5">
+                  <CourseNav weeks={roadmap} currentWeek={lesson.week} currentDay={lesson.day} />
+                </div>
+              </details>
+
               <header id="overview" className="scroll-mt-28">
                 <p className="mb-3 font-body text-[10px] uppercase tracking-[0.3em] text-gold">
                   Project JS · Week {lesson.week} · Day {lesson.day} · {lesson.estimatedMinutes} min
@@ -173,10 +180,7 @@ export default function LessonPage({ params }: { params: PageParams }): React.JS
                 </ul>
               </section>
 
-              <div className="mt-16 flex items-center justify-between gap-4">
-                <NavLink link={lesson.prev} label="Previous" />
-                <NavLink link={lesson.next} label="Next" />
-              </div>
+              <LessonFooter week={lesson.week} day={lesson.day} prev={lesson.prev} next={lesson.next} />
             </article>
           </div>
         </div>

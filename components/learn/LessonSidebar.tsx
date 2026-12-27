@@ -27,7 +27,7 @@ export default function LessonSidebar({ items }: { items: SidebarItem[] }): Reac
   }, [items])
 
   return (
-    <nav aria-label="Lesson contents" className="sticky top-28 hidden lg:block">
+    <nav aria-label="Lesson contents">
       <p className="mb-4 font-body text-[10px] uppercase tracking-[0.25em] text-wm-grey">In this lesson</p>
       <ul className="space-y-1 border-l border-wm-border">
         {items.map((item) => (
