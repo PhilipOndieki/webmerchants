@@ -11,12 +11,13 @@ import { week2Day1 } from './week-2/day-1'
 import { week2Day2 } from './week-2/day-2'
 import { week2Day3 } from './week-2/day-3'
 import { week2Day4 } from './week-2/day-4'
+import { week2Day5 } from './week-2/day-5'
 
 export const COURSE_SLUG = 'project-js'
 export const TOTAL_WEEKS = 12
 export const DAYS_PER_WEEK = 5
 
-export const lessons: LessonDay[] = [week1Day1, week1Day2, week1Day3, week1Day4, week1Day5, week2Day1, week2Day2, week2Day3, week2Day4]
+export const lessons: LessonDay[] = [week1Day1, week1Day2, week1Day3, week1Day4, week1Day5, week2Day1, week2Day2, week2Day3, week2Day4, week2Day5]
 
 export function getLesson(week: number, day: number): LessonDay | undefined {
   return lessons.find((l) => l.week === week && l.day === day)  
