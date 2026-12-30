@@ -8,6 +8,7 @@ import ExerciseCard from '@/components/learn/ExerciseCard'
 import InlineText from '@/components/learn/InlineText'
 import LessonSidebar, { type SidebarItem } from '@/components/learn/LessonSidebar'
 import CourseNav from '@/components/learn/CourseNav'
+import SearchBar from '@/components/learn/SearchBar'
 import LessonFooter from '@/components/learn/LessonFooter'
 import { lessons } from '@/data/learn/project-js'
 import { buildRoadmap } from '@/data/learn/project-js/roadmap'
@@ -83,6 +84,11 @@ export default function LessonPage({ params }: { params: PageParams }): React.JS
       <main className="bg-wm-black pb-24 pt-32 lg:pb-36">
         <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }} />
         <div className="mx-auto max-w-7xl px-6 lg:px-12">
+          <div className="sticky top-[72px] z-30 -mx-6 mb-8 bg-wm-black/95 px-6 py-3 backdrop-blur lg:-mx-12 lg:px-12">
+            <div className="max-w-3xl lg:ml-[288px]">
+              <SearchBar />
+            </div>
+          </div>
           <nav aria-label="Breadcrumb" className="mb-8 font-body text-xs text-wm-grey">
             <Link href="/learn/project-js" className="hover:text-gold">Project JS</Link>
             <span className="mx-2">/</span>
@@ -93,7 +99,7 @@ export default function LessonPage({ params }: { params: PageParams }): React.JS
 
           <div className="grid gap-12 lg:grid-cols-[240px_1fr]">
             <aside className="hidden lg:block">
-              <div className="sticky top-28 max-h-[calc(100vh-8rem)] space-y-10 overflow-y-auto pr-2">
+              <div className="sticky top-40 max-h-[calc(100vh-11rem)] space-y-10 overflow-y-auto pr-2">
                 <CourseNav weeks={roadmap} currentWeek={lesson.week} currentDay={lesson.day} />
                 <LessonSidebar items={sidebar} />
               </div>
@@ -105,11 +111,11 @@ export default function LessonPage({ params }: { params: PageParams }): React.JS
                   All lessons · Week {lesson.week} Day {lesson.day}
                 </summary>
                 <div className="border-t border-wm-border px-5 py-5">
-                  <CourseNav weeks={roadmap} currentWeek={lesson.week} currentDay={lesson.day} />
+                    <CourseNav weeks={roadmap} currentWeek={lesson.week} currentDay={lesson.day} />
                 </div>
               </details>
 
-              <header id="overview" className="scroll-mt-28">
+              <header id="overview" className="scroll-mt-40">
                 <p className="mb-3 font-body text-[10px] uppercase tracking-[0.3em] text-gold">
                   Project JS · Week {lesson.week} · Day {lesson.day} · {lesson.estimatedMinutes} min
                 </p>
@@ -129,7 +135,7 @@ export default function LessonPage({ params }: { params: PageParams }): React.JS
               </header>
 
               {lesson.sections.map((section) => (
-                <section key={section.id} id={section.id} className="mt-20 scroll-mt-28 border-t border-wm-border pt-12">
+                <section key={section.id} id={section.id} className="mt-20 scroll-mt-40 border-t border-wm-border pt-12">
                   <p className="mb-2 font-body text-[10px] uppercase tracking-[0.3em] text-gold">
                     {section.part} · {section.minutes} min
                   </p>
@@ -140,7 +146,7 @@ export default function LessonPage({ params }: { params: PageParams }): React.JS
                 </section>
               ))}
 
-              <section id="practice" className="mt-20 scroll-mt-28 border-t border-wm-border pt-12">
+              <section id="practice" className="mt-20 scroll-mt-40 border-t border-wm-border pt-12">
                 <p className="mb-2 font-body text-[10px] uppercase tracking-[0.3em] text-gold">
                   {lesson.practice.part} · {lesson.practice.minutes} min
                 </p>
@@ -153,7 +159,7 @@ export default function LessonPage({ params }: { params: PageParams }): React.JS
                 ))}
               </section>
 
-              <section id="takeaways" className="mt-20 scroll-mt-28 border-t border-wm-border pt-12">
+              <section id="takeaways" className="mt-20 scroll-mt-40 border-t border-wm-border pt-12">
                 <h2 className="font-display text-3xl text-wm-off lg:text-4xl">Key takeaways</h2>
                 <ul className="mt-6 space-y-3 pl-6 font-body text-base text-wm-off/90 marker:text-gold list-disc">
                   {lesson.keyTakeaways.map((t) => (
